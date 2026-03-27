@@ -1,8 +1,3 @@
 <resources>
-    <string name="app_name">TrucoScoreBoardCompose</string>
-    <string name="team_a">Team A</string>
-    <string name="team_b">Team B</string>
-    <string name="reset">Reset Match</string>
-    <string name="hand_of_11">Hand of 11: %1$s</string>
-    <string name="winner">Winner: %1$s!</string>
+    <string name="app_name">PedraPapelTesoura</string>
 </resources>

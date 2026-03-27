@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun RockPaperScissorsApp() {
-    var botCount by remember { mutableIntStateOf(1) }
+    var playerCount by remember { mutableIntStateOf(1) }
     var gameResultResId by remember { mutableStateOf<Int?>(null) }
     var opponentMoves by remember { mutableStateOf(listOf<Move>()) }
 
@@ -58,28 +58,28 @@ fun RockPaperScissorsApp() {
             horizontalArrangement = Arrangement.Center
         ) {
             Spacer(Modifier.width(8.dp))
-            Text("Bots: ", fontSize = 18.sp)
+            Text("Players: ", fontSize = 18.sp)
 
             RadioButton(
-                selected = botCount == 1,
-                onClick = { botCount = 1 }
+                selected = playerCount == 1,
+                onClick = { playerCount = 1 }
             )
-            Text("1", modifier = Modifier.clickable { botCount = 1 })
+            Text("1", modifier = Modifier.clickable { playerCount = 1 })
 
             Spacer(Modifier.width(8.dp))
 
             RadioButton(
-                selected = botCount == 2,
-                onClick = { botCount = 2 }
+                selected = playerCount == 2,
+                onClick = { playerCount = 2 }
             )
-            Text("2", modifier = Modifier.clickable { botCount = 2 })
+            Text("2", modifier = Modifier.clickable { playerCount = 2 })
         }
 
         Spacer(Modifier.height(32.dp))
 
         Text("Make your move", fontSize = 24.sp)
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(32.dp))
 
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Move.entries.forEach { userChoice ->
@@ -91,9 +91,9 @@ fun RockPaperScissorsApp() {
                         .clickable {
                             userMove = userChoice
 
-                            val bots = List(botCount) { Move.entries.random() }
-                            opponentMoves = bots
-                            gameResultResId = calculateWinnerResId(userChoice, bots)
+                            val players = List(playerCount) { Move.entries.random() }
+                            opponentMoves = players
+                            gameResultResId = calculateWinnerResId(userChoice, players)
                         }
                 )
             }
@@ -111,38 +111,47 @@ fun RockPaperScissorsApp() {
 
             Spacer(Modifier.height(16.dp))
 
-            Row(
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp),
             ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("You", fontSize = 16.sp, fontWeight = FontWeight.Medium)
-                    Image(
-                        painter = painterResource(id = userMove!!.resId),
-                        contentDescription = "Your move",
-                        modifier = Modifier.size(70.dp)
-                    )
-                }
-
-                Text(
-                    " VS ",
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 16.dp)
-                )
-
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    opponentMoves.forEachIndexed { index, move ->
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("Bot ${index + 1}", fontSize = 14.sp)
-                            Image(
-                                painter = painterResource(id = move.resId),
-                                contentDescription = "Jogada do Bot ${index + 1}",
-                                modifier = Modifier.size(70.dp)
-                            )
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("You", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Image(
+                            painter = painterResource(id = userMove!!.resId),
+                            contentDescription = "Your move",
+                            modifier = Modifier.size(70.dp)
+                        )
+                    }
+
+                    Text(
+                        " VS ",
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        opponentMoves.forEachIndexed { index, move ->
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text("Player ${index + 1}", fontSize = 14.sp)
+                                Image(
+                                    painter = painterResource(id = move.resId),
+                                    contentDescription = "Player ${index + 1} move",
+                                    modifier = Modifier.size(70.dp)
+                                )
+                            }
                         }
                     }
                 }
@@ -151,8 +160,8 @@ fun RockPaperScissorsApp() {
     }
 }
 
-fun calculateWinnerResId(player: Move, bots: List<Move>): Int {
-    val allMoves = (listOf(player) + bots).toSet()
+fun calculateWinnerResId(player: Move, players: List<Move>): Int {
+    val allMoves = (listOf(player) + players).toSet()
 
     if (allMoves.size == 1 || allMoves.size == 3) return R.drawable.ic_draw
 
